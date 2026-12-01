@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('collecting code form github') {
+            steps {
+                git branch: 'main', url: 'https://github.com/Sumukha47/spring-framework-petclinic.git'
+            }
+        }
+        stage('compile the code') {
+            steps {
+                sh 'mvn compile'
+            }
+        }
+        stage('test the code') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+        stage('generate the build') {
+            steps {
+                sh 'mvn build'
+            }
+        }
+    }
+}
